@@ -68,12 +68,20 @@ def translate():
     if not openai_client:
         return jsonify({"ok": False, "error": "OPENAI_API_KEY is not set"}), 500
 
-    translated_text = translator.translate(
-        text=text,
-        target_language=target_language,
-        model=OPENAI_MODEL,
-    )
-    return jsonify({"ok": True, "translation": translated_text})
+    try:
+        translated_text = translator.translate(
+            text=text,
+            target_language=target_language,
+            model=OPENAI_MODEL,
+        )
+        return jsonify({"ok": True, "translation": translated_text})
+    except Exception as exc:
+        logger.exception("Translation request failed")
+        return jsonify({
+            "ok": False,
+            "error": "翻譯服務暫時無法回應，請檢查 Render 的 OPENAI_API_KEY 或稍後再試。",
+            "detail": str(exc),
+        }), 502
 
 
 if __name__ == "__main__":

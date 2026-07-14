@@ -162,6 +162,94 @@ select {
   line-height: 1.55;
 }
 
+.face-panel {
+  display: none;
+  margin: 28px -34px 0;
+  padding: 28px 34px;
+  background: linear-gradient(180deg, #24133d 0%, #332153 100%);
+  border-top: 1px solid rgb(255 255 255 / 8%);
+  border-bottom: 1px solid rgb(255 255 255 / 8%);
+}
+
+.face-panel.active {
+  display: block;
+}
+
+.face-listen {
+  width: 100%;
+  min-height: 96px;
+  border: 0;
+  border-radius: 32px;
+  color: #231539;
+  background: linear-gradient(135deg, #ffe389 0%, var(--gold) 100%);
+  font-size: clamp(24px, 4vw, 34px);
+  font-weight: 900;
+}
+
+.face-output {
+  min-height: 142px;
+  margin-top: 22px;
+  padding: 24px;
+  border: 2px solid var(--gold);
+  border-radius: 28px;
+  background: var(--panel-soft);
+  transform: rotate(180deg);
+}
+
+.face-output p {
+  margin: 0;
+  color: #f7efff;
+  font-size: clamp(26px, 5vw, 40px);
+  line-height: 1.4;
+  text-align: center;
+}
+
+.face-target {
+  min-height: 76px;
+  display: grid;
+  place-items: center end;
+  margin-top: 18px;
+  padding: 0 28px;
+  border: 2px solid var(--line);
+  border-radius: 22px;
+  color: #f7efff;
+  background: var(--panel-soft);
+  font-size: clamp(22px, 4vw, 32px);
+  font-weight: 900;
+  transform: rotate(180deg);
+}
+
+.face-divider {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin: 26px 0;
+  color: var(--muted);
+  font-size: clamp(18px, 3vw, 24px);
+  justify-content: center;
+}
+
+.face-divider::before,
+.face-divider::after {
+  content: "";
+  height: 1px;
+  flex: 1;
+  background: var(--line);
+}
+
+.face-self-language {
+  min-height: 76px;
+  display: grid;
+  place-items: center start;
+  padding: 0 28px;
+  border: 2px solid var(--line);
+  border-radius: 22px;
+  color: #ffffff;
+  background: var(--panel-soft);
+  font-size: clamp(22px, 4vw, 32px);
+  font-weight: 900;
+}
+
 .progress-dots {
   display: flex;
   justify-content: center;
@@ -292,6 +380,10 @@ textarea::placeholder {
   grid-column: 1 / -1;
 }
 
+.hidden-input {
+  display: none;
+}
+
 .sr-only {
   position: absolute;
   width: 1px;
@@ -342,5 +434,10 @@ textarea::placeholder {
 
   .tool-grid button:last-child {
     grid-column: auto;
+  }
+
+  .face-panel {
+    margin-left: calc(clamp(22px, 4vw, 34px) * -1);
+    margin-right: calc(clamp(22px, 4vw, 34px) * -1);
   }
 }
