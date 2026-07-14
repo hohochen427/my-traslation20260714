@@ -77,14 +77,14 @@ def translate():
 
 
 if __name__ == "__main__":
-    host = os.getenv("HOST", "127.0.0.1")
+    host = os.getenv("HOST", "0.0.0.0")
     port = int(os.getenv("PORT", "5001"))
     print(f"Running on http://{host}:{port}")
     socketio.run(
         app,
         host=host,
         port=port,
-        debug=True,
+        debug=os.getenv("FLASK_DEBUG", "0") == "1",
         use_reloader=False,
         allow_unsafe_werkzeug=True,
     )
