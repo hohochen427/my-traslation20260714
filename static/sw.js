@@ -1,5 +1,5 @@
-const CACHE_NAME = "openai-translation-app-v1";
-const ASSETS = ["/", "/static/style.css", "/static/app.js", "/static/manifest.json"];
+const CACHE_NAME = "co-translation-app-v2";
+const ASSETS = ["/", "/static/style.css?v=2", "/static/app.js?v=2", "/static/manifest.json?v=2"];
 
 self.addEventListener("install", (event) => {
   event.waitUntil(caches.open(CACHE_NAME).then((cache) => cache.addAll(ASSETS)));
