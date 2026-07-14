@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#2f6fed">
+  <title>OpenAI Translation App</title>
+  <link rel="manifest" href="/static/manifest.json">
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <main class="shell">
+    <section class="panel">
+      <p class="eyebrow">OpenAI Translation</p>
+      <h1>即時翻譯測試</h1>
+      <p class="summary">目前模型：<code>{{ model }}</code></p>
+
+      <label for="sourceText">輸入文字</label>
+      <textarea id="sourceText" rows="7" placeholder="請輸入要翻譯的文字"></textarea>
+
+      <div class="controls">
+        <label for="targetLanguage">目標語言</label>
+        <select id="targetLanguage">
+          <option value="繁體中文">繁體中文</option>
+          <option value="English">English</option>
+          <option value="日本語">日本語</option>
+          <option value="한국어">한국어</option>
+        </select>
+        <button id="translateButton" type="button">翻譯</button>
+      </div>
+
+      <section class="result" aria-live="polite">
+        <h2>翻譯結果</h2>
+        <pre id="resultText">尚未送出翻譯。</pre>
+      </section>
+    </section>
+  </main>
+  <script src="/static/app.js"></script>
+</body>
+</html>

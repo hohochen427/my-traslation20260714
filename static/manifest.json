@@ -1,0 +1,9 @@
+{
+  "name": "OpenAI Translation App",
+  "short_name": "Translator",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#f5f7fb",
+  "theme_color": "#2f6fed",
+  "icons": []
+}
