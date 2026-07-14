@@ -1,0 +1,9 @@
+{
+  "name": "Co言ra樂 即時翻譯",
+  "short_name": "Co言ra樂",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#1c1136",
+  "theme_color": "#1c1136",
+  "icons": []
+}
